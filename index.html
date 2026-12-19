@@ -129,6 +129,15 @@ canvas#cv,canvas#gl{filter:contrast(1.1) saturate(1.2) brightness(1.03)}#tsT,#ts
 .mfl{display:flex;gap:6px;flex-wrap:wrap;padding:0 0 8px}.mfl input,.mfl select{background:#10182a;color:#fff;border:var(--bd);border-radius:8px;padding:8px;font:600 .9rem var(--fb)}.mfl input{flex:1;min-width:140px}
 .tb{height:250px!important}#bK{bottom:184px!important}
 .ar{font-size:.8rem!important}.ar.hit::after{content:' ' attr(data-t);font-size:.55rem;margin-left:3px}.ar.l.hit::after{content:attr(data-t) ' ';margin:0 3px 0 0;position:absolute;right:100%;white-space:nowrap}
+
+/* fullscreen fix: lock match screen to the real visible viewport */
+html,body{height:100%}
+body.inm{overflow:hidden;padding:0!important}
+#match.on{position:fixed!important;inset:0;width:100%;height:100vh;height:100dvh;min-height:0!important;padding:0!important;overflow:hidden;z-index:50;background:#000}
+#match .wrap{width:100%!important;height:100%!important;max-width:none!important}
+#joy{left:calc(14px + env(safe-area-inset-left,0px))!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important}
+.sb,#pz{top:calc(8px + env(safe-area-inset-top,0px))!important}
+#pz{left:calc(8px + env(safe-area-inset-left,0px))!important}
 </style>
 </head>
 <body>
@@ -221,7 +230,7 @@ let ac=null;
 function snd(f,d,ty,v,sl){if(sv.set&&sv.set.snd===0)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.type=ty||'sine';o.frequency.setValueAtTime(f,n);if(sl)o.frequency.exponentialRampToValueAtTime(Math.max(20,f*sl),n+d);g.gain.setValueAtTime(v||.12,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(n+d)}catch(e){}}
 /* ---------- cards & menus ---------- */
 const SKIN=['#f1c27d','#e0ac69','#c68642','#8d5524','#ffdbac'];
-function show(id){if(id==='market')drawMarket();if(id==='train')drawTrain();if(id==='shards')drawShards();if(id==='season')drawSeason();if(id==='career')drawCareer();if(id==='home')homeUI();if(id==='home')dr=null;if(id==='packs')$('pkf').style.display=sv.free?'block':'none';document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));$('ovl').style.display='none';['co','co2','co3','co4'].forEach(k=>$(k).textContent='🪙 '+sv.coins);if(id==='squad')drawSquad()}
+function show(id){document.body.classList.toggle('inm',id==='match');if(id==='market')drawMarket();if(id==='train')drawTrain();if(id==='shards')drawShards();if(id==='season')drawSeason();if(id==='career')drawCareer();if(id==='home')homeUI();if(id==='home')dr=null;if(id==='packs')$('pkf').style.display=sv.free?'block':'none';document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));$('ovl').style.display='none';['co','co2','co3','co4'].forEach(k=>$(k).textContent='🪙 '+sv.coins);if(id==='squad')drawSquad()}
 function ov(html,btns){const el=$('ovl');el.style.display='flex';el.innerHTML=html;(btns||[]).forEach(b=>{const x=document.createElement('button');x.textContent=b[0];if(b[2])x.className='alt';x.onclick=b[1];el.appendChild(x)})}
 let selRef=null;
 function drawSquad(){const pt=$('pt');pt.innerHTML='';const f=FORMS[sv.form],S=f.p.map(a=>[6+a[0]*88,6+a[1]*88]),fm=$('fm');fm.innerHTML='';FK.forEach(k=>{const b=document.createElement('button');b.className='alt'+(sv.form===k?' on':'');b.textContent=k;b.onclick=()=>{sv.form=k;autoXI();save();drawSquad()};fm.appendChild(b)});const ab=document.createElement('button');ab.textContent='Auto XI';ab.onclick=()=>{autoXI();save();drawSquad()};fm.appendChild(ab);
