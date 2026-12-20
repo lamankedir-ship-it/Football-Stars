@@ -1,5 +1,4 @@
 FOOTBALL STARS - upload folder
+Update on GitHub: Add file > Upload files, upload index.html and sw.js (replace the old ones), Commit changes.
 Netlify: drag this folder onto https://app.netlify.com/drop
-Cloudflare Pages: Upload assets.
-GitHub Pages: create a repo, upload these files to the main branch, Settings > Pages > Deploy from branch > main / root.
-On phones: open the link, menu > "Add to Home screen" / "Install app" (works offline after first load).
+On phones: open the link, menu > "Add to Home screen" / "Install app". Open the app twice after an update.
